@@ -1,20 +1,22 @@
 # Banking Medallion Data Pipeline
 
-A hands-on Banking Data Engineering project built using **Databricks, PySpark, Spark SQL, and Delta Lake**, implementing the Medallion Architecture (Bronze, Silver, and Gold).
+An end-to-end hands-on Banking Data Engineering project built using **Databricks, PySpark, Spark SQL, and Delta Lake**, implementing the Medallion Architecture (Bronze, Silver, and Gold).
 
 ## Project Overview
 
-This project demonstrates an end-to-end data pipeline that ingests banking customer, account, and transaction data, performs data quality checks and incremental processing, and generates business-ready customer summaries.
+This project demonstrates an end-to-end banking data pipeline that ingests customer, account, and transaction data, performs data quality checks, supports incremental processing, and generates business-ready customer summaries.
 
-The pipeline is orchestrated using Databricks notebooks and supports incremental data processing.
+The pipeline is orchestrated using Databricks notebooks and demonstrates practical data engineering concepts through a sample banking dataset.
 
 ## Architecture
 
 **Bronze → Silver → Gold**
 
-- **Bronze:** Ingests raw customer, account, and transaction data into Delta tables.
-- **Silver:** Performs data cleaning, deduplication, validation, incremental processing, and separates rejected records.
-- **Gold:** Aggregates customer-level account balances and transaction metrics for reporting and analysis.
+| Layer | Description |
+|---|---|
+| Bronze | Raw customer, account, and transaction data ingestion into Delta tables. |
+| Silver | Data cleaning, deduplication, validation, incremental processing, and rejected-record handling. |
+| Gold | Customer-level aggregations for business reporting and analysis. |
 
 ## Technology Stack
 
@@ -31,10 +33,16 @@ The pipeline is orchestrated using Databricks notebooks and supports incremental
 ```text
 banking-medallion-data-pipeline/
 │
-├── 01_Bronze_Ingestion.py
-├── 02_Silver_Transformation.py
-├── 03_Gold_Aggregation.py
-├── 04_Pipeline_Orchestration.ipynb
+├── notebooks/
+│   ├── 01_Bronze_Ingestion.py
+│   ├── 02_Silver_Transformation.py
+│   ├── 03_Gold_Aggregation.py
+│   └── 04_Pipeline_Orchestration.ipynb
+│
+├── Screenshots/
+│   ├── pipeline_success.png
+│   ├── silver_validation.png
+│   └── Gold_table.csv
 │
 └── README.md
 ```
@@ -46,15 +54,17 @@ banking-medallion-data-pipeline/
 - Ingests customer, account, and transaction datasets.
 - Stores raw data in Delta tables.
 - Supports incremental batch ingestion.
+- Maintains raw data for downstream processing.
 
 ### 2. Silver – Data Transformation
 
 - Performs data validation and cleansing.
 - Handles duplicate records.
-- Validates account and customer references.
+- Validates customer and account references.
 - Separates invalid records into rejected-record tables.
-- Uses Delta MERGE for incremental inserts and updates.
+- Uses Delta Lake MERGE operations for incremental inserts and updates.
 - Tracks processed batches using a pipeline control table.
+- Prevents successfully processed batches from being reprocessed.
 
 ### 3. Gold – Business Aggregation
 
@@ -67,12 +77,16 @@ Creates a customer-level summary containing:
 - Total debit amount
 - Transaction count
 
+The final Gold table is stored as a Delta table for downstream reporting and analysis.
+
 ### 4. Pipeline Orchestration
 
-Uses `dbutils.notebook.run()` to execute the Bronze, Silver, and Gold notebooks sequentially.
+Uses `dbutils.notebook.run()` to execute Bronze, Silver, and Gold notebooks sequentially.
 
 Includes:
-- Exception handling
+
+- Sequential notebook execution
+- Exception handling using try-except
 - Pipeline execution status
 - Execution start and end timestamps
 - Total pipeline duration
@@ -82,30 +96,53 @@ Includes:
 
 | Layer | Tables |
 |---|---|
-| Bronze | bronze_customer, bronze_account, bronze_transaction |
-| Silver | silver_customer, silver_account, silver_transaction |
-| Rejected | rejected_customer, rejected_account, rejected_transaction |
-| Control | pipeline_batch_control |
-| Gold | gold_customer_summary |
+| Bronze | `bronze_customer`, `bronze_account`, `bronze_transaction` |
+| Silver | `silver_customer`, `silver_account`, `silver_transaction` |
+| Rejected | `rejected_customer`, `rejected_account`, `rejected_transaction` |
+| Control | `pipeline_batch_control` |
+| Gold | `gold_customer_summary` |
 
-All tables are stored in the `banking` catalog.
+All tables are stored under the `banking` catalog.
 
 ## Pipeline Execution Results
 
-The end-to-end pipeline was successfully executed.
+The complete end-to-end pipeline was successfully executed.
 
-| Validation | Records |
+| Metric | Result |
 |---|---:|
-| Silver Customers | 10 |
-| Silver Accounts | 11 |
-| Silver Transactions | 14 |
+| Pipeline Status | SUCCESS |
+| Execution Duration | 2 min 15 sec |
+| Valid Customers | 10 |
+| Valid Accounts | 11 |
+| Valid Transactions | 14 |
 | Rejected Customers | 2 |
 | Rejected Accounts | 1 |
 | Rejected Transactions | 3 |
 
-**Pipeline status:** SUCCESS
+### Pipeline Execution
 
-**Execution duration:** Approximately 2 minutes 14 seconds.
+![Pipeline Success](Screenshots/pipeline_success.png)
+
+### Silver Data Validation
+
+The following record counts were verified in the Silver and rejected-record tables.
+
+| Table | Records |
+|---|---:|
+| `silver_customer` | 10 |
+| `silver_account` | 11 |
+| `silver_transaction` | 14 |
+| `rejected_customer` | 2 |
+| `rejected_account` | 1 |
+| `rejected_transaction` | 3 |
+
+![Silver Validation](Screenshots/silver_validation.png)
+
+### Gold Customer Summary
+
+The Gold customer summary contains aggregated banking metrics for all valid customers.
+
+[View / Download Gold Customer Summary CSV](Screenshots/Gold_table.csv)
 
 ## Key Concepts Demonstrated
 
@@ -113,7 +150,7 @@ The end-to-end pipeline was successfully executed.
 - Incremental Data Processing
 - Delta Lake MERGE Operations
 - Data Quality Validation
-- Deduplication
+- Data Deduplication
 - Rejected Record Handling
 - Batch Processing and Tracking
 - PySpark Transformations and Aggregations
@@ -131,3 +168,5 @@ This is a personal hands-on learning project developed using sample banking data
 Databricks Certified Data Engineer Associate
 
 [GitHub Profile](https://github.com/KashishDhoot11)
+
+[Project Repository](https://github.com/KashishDhoot11/banking-medallion-data-pipeline)
