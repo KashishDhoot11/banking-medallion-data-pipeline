@@ -1,0 +1,11 @@
+customer_id,customer_name,city,account_type,updated_at,total_balance,total_accounts,total_transaction_amount,total_credit,total_debit,transaction_count
+101,Amit,Bangalore,Savings,2026-12-30,45000,2,9500,5000,4500,3
+102,Priya Sharma,Mumbai,Current,2026-12-10,50000,1,10000,10000,0,1
+103,Rahul,Delhi,Savings,2026-12-03,15000,1,2000,0,2000,1
+104,Sneha,Hyderabad,Current,2026-12-04,80000,1,7000,7000,0,1
+105,Neha,Pune,Savings,2026-12-05,12000,1,2500,0,2500,1
+106,Riya,Chennai,Current,2026-12-30,40000,1,6000,6000,0,1
+107,Arjun,Pune,Savings,2026-12-31,35000,1,9500,8000,1500,2
+108,Meera,Mumbai,Current,2026-12-31,25000,1,2000,0,2000,1
+109,Karan,Bangalore,Savings,2026-12-31,45000,1,14500,12000,2500,2
+110,Ananya,Pune,Current,2026-12-31,30000,1,4000,0,4000,1
